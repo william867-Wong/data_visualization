@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Charges Breakdown</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Medical Charges Breakdown</h1>
+    </header>
+
+    <main id="dashboard-container">
+        <!-- Controls Section -->
+        <section id="controls" class="controls-section">
+            <div class="control-group">
+                <label for="region-filter">Region</label>
+                <select id="region-filter">
+                    <option value="all">All Regions</option>
+                    <option value="southwest">Southwest</option>
+                    <option value="southeast">Southeast</option>
+                    <option value="northwest">Northwest</option>
+                    <option value="northeast">Northeast</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Smoker</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="smoker-filter" value="all" checked> All</label>
+                    <label><input type="radio" name="smoker-filter" value="yes"> Yes</label>
+                    <label><input type="radio" name="smoker-filter" value="no"> No</label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Sex</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="sex-filter" value="all" checked> All</label>
+                    <label><input type="radio" name="sex-filter" value="male"> Male</label>
+                    <label><input type="radio" name="sex-filter" value="female"> Female</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Cards Section -->
+        <section id="kpi-section" class="kpi-grid">
+            <div class="kpi-card">
+                <h3>Total Charges</h3>
+                <div id="kpi-total-charges" class="kpi-value">--</div>
+            </div>
+            <div class="kpi-card">
+                <h3>Avg Charge</h3>
+                <div id="kpi-avg-charge" class="kpi-value">--</div>
+            </div>
+            <div class="kpi-card">
+                <h3>Avg BMI</h3>
+                <div id="kpi-avg-bmi" class="kpi-value">--</div>
+            </div>
+            <div class="kpi-card">
+                <h3>Avg Age</h3>
+                <div id="kpi-avg-age" class="kpi-value">--</div>
+            </div>
+        </section>
+
+        <!-- Key Insights Section -->
+        <section id="insights-section" class="insights-container">
+            <div class="insight-card highlight">
+                <h3>💡 Critical Insight</h3>
+                <p id="insight-primary">Loading analysis...</p>
+            </div>
+            <div class="insight-card">
+                <h3>Regional Trend</h3>
+                <p id="insight-secondary">Loading analysis...</p>
+            </div>
+        </section>
+
+        <!-- Visualizations Section -->
+        <section id="charts-section" class="charts-grid">
+            <div id="chart-histogram" class="chart-container">
+                <h2>Charges Distribution</h2>
+                <!-- D3 Chart will go here -->
+            </div>
+            <div id="chart-smoker" class="chart-container">
+                <h2>Smoker Analysis</h2>
+                <!-- D3 Chart will go here -->
+            </div>
+            <div id="chart-scatter" class="chart-container full-width">
+                <h2>BMI vs Charges</h2>
+                <!-- D3 Chart will go here -->
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
